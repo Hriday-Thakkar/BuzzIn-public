@@ -1,0 +1,15 @@
+# Mock-AI override: forces the deterministic mock provider for AI quiz authoring, so
+# nothing calls Google and nothing costs money. Used by the integration tests:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.mock.yml up -d --build
+#
+# An `environment:` entry beats `env_file`, so this wins over LLM_PROVIDER=vertex in .env.
+services:
+  backend:
+    environment:
+      - LLM_PROVIDER=mock
+      # Short timeout so the [[MOCK:SLOW]] test marker finishes quickly.
+      - AI_REQUEST_TIMEOUT_SECONDS=5
+      # Headroom for repeated test runs within the same hour (the 429 test uses a
+      # fresh user and reads this limit from /api/authoring/config).
+      - AI_REQUESTS_PER_USER_PER_HOUR=30

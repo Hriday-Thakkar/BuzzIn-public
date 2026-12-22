@@ -1,0 +1,82 @@
+services:
+  nginx:
+    image: nginx:1.25-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.dev.conf:/etc/nginx/nginx.conf:ro
+      - ./frontend/host/dist:/usr/share/nginx/html/host:ro
+      - ./frontend/player/dist:/usr/share/nginx/html/player:ro
+      - ./frontend/admin/dist:/usr/share/nginx/html/admin:ro
+    depends_on:
+      - backend
+    networks:
+      - buzzer_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    # On a fresh database the backend's startup waits (retrying in-process)
+    # until `alembic upgrade head` has created the schema; the restart policy
+    # additionally covers hard crashes.
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - APP_ENV=development
+    volumes:
+      - ./backend:/app
+      - ./logs:/app/logs
+      # Your Google sign-in (Application Default Credentials), read-only, where the
+      # google-genai SDK looks for it. Until GCLOUD_CONFIG_DIR is set in .env, an empty
+      # folder stands in so the mount always resolves (AI authoring then runs in mock mode).
+      - ${GCLOUD_CONFIG_DIR:-./.gcloud-not-set-up}:/root/.config/gcloud:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - buzzer_network
+    command: uvicorn app.main:asgi_app --reload --host 0.0.0.0 --port 8000
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: buzzer
+      MYSQL_USER: app_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - buzzer_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "app_user", "-p${MYSQL_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 45s
+
+  redis:
+    image: redis:7.0-alpine
+    networks:
+      - buzzer_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: redis-server --appendonly yes --appendfsync everysec --maxmemory 512mb --maxmemory-policy allkeys-lru
+
+volumes:
+  mysql_data:
+
+networks:
+  buzzer_network:
+    driver: bridge

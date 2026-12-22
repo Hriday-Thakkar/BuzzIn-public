@@ -1,0 +1,275 @@
+{
+  "format": "buzzer/game",
+  "version": 2,
+  "game": {
+    "title": "Cells and Organisms",
+    "description": "A twelve-question classroom check on cell biology: organelles, plant and animal cells, DNA and photosynthesis, plus labeling a drawn animal cell. Accuracy questions are scored; the participation questions earn a flat bonus and show the instructor where the class is.",
+    "max_players": 100
+  },
+  "images": {
+    "img1": {
+      "filename": "animal-cell.png",
+      "content_type": "image/png",
+      "width": 900,
+      "height": 560,
+      "data_base64": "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"
+    }
+  },
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "grading_type": "ACCURACY",
+      "prompt": "Which organelle is often called the powerhouse of the cell?",
+      "config": {
+        "options": [
+          "Nucleus",
+          "Mitochondria",
+          "Ribosome",
+          "Golgi apparatus"
+        ]
+      },
+      "answer_data": {
+        "answer_points": [
+          0,
+          1000,
+          0,
+          0
+        ]
+      },
+      "time_limit_seconds": 20,
+      "points_value": 1000
+    },
+    {
+      "type": "true_false",
+      "grading_type": "ACCURACY",
+      "prompt": "Plant cells have a cell wall, but animal cells do not.",
+      "config": {},
+      "answer_data": {
+        "answer_points": {
+          "true": 1000,
+          "false": 0
+        }
+      },
+      "time_limit_seconds": 15,
+      "points_value": 1000
+    },
+    {
+      "type": "fill_in_the_blank",
+      "grading_type": "ACCURACY",
+      "prompt": "Which molecule carries the genetic instructions of almost all living organisms? (Its abbreviation is fine.)",
+      "config": {},
+      "answer_data": {
+        "acceptedAnswers": [
+          "DNA",
+          "deoxyribonucleic acid"
+        ],
+        "answerPoints": [
+          1000,
+          1000
+        ],
+        "editDistance": 1
+      },
+      "time_limit_seconds": 25,
+      "points_value": 1000
+    },
+    {
+      "type": "multi_select",
+      "grading_type": "ACCURACY",
+      "prompt": "Which of these are found in plant cells but not in animal cells? Select all that apply.",
+      "config": {
+        "options": [
+          "Cell wall",
+          "Chloroplast",
+          "Mitochondria",
+          "Nucleus"
+        ]
+      },
+      "answer_data": {
+        "answer_points": [
+          500,
+          500,
+          -500,
+          -500
+        ]
+      },
+      "time_limit_seconds": 30,
+      "points_value": 1000
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "ACCURACY",
+      "prompt": "How many chromosomes are in a typical human body cell?",
+      "config": {
+        "min": 0,
+        "max": 100,
+        "unit": "chromosomes"
+      },
+      "answer_data": {
+        "target": 46,
+        "full_tolerance": 0,
+        "partial_tolerance": 4,
+        "partial_fraction": 0.5
+      },
+      "time_limit_seconds": 25,
+      "points_value": 1000
+    },
+    {
+      "type": "image_labeling",
+      "grading_type": "ACCURACY",
+      "prompt": "Label the parts of this animal cell.",
+      "config": {
+        "canvas_image_id": "img1",
+        "canvas_image_alt": "An oval animal cell with a pink membrane. A large purple nucleus sits near the middle, ringed by curved blue bands; two orange, bean-shaped mitochondria are on the right and a cluster of small dark dots is at the lower left.",
+        "spots": [
+          {
+            "id": "spotnucleus",
+            "x": 0.417,
+            "y": 0.571
+          },
+          {
+            "id": "spotmembrane",
+            "x": 0.073,
+            "y": 0.5
+          },
+          {
+            "id": "spotmito",
+            "x": 0.756,
+            "y": 0.321
+          },
+          {
+            "id": "spotribo",
+            "x": 0.256,
+            "y": 0.688
+          }
+        ],
+        "labels": [
+          {
+            "id": "lblnucleus",
+            "text": "Nucleus"
+          },
+          {
+            "id": "lblmembrane",
+            "text": "Cell membrane"
+          },
+          {
+            "id": "lblmito",
+            "text": "Mitochondrion"
+          },
+          {
+            "id": "lblribo",
+            "text": "Ribosome"
+          },
+          {
+            "id": "lblchloro",
+            "text": "Chloroplast"
+          },
+          {
+            "id": "lblwall",
+            "text": "Cell wall"
+          }
+        ]
+      },
+      "answer_data": {
+        "correct": {
+          "spotnucleus": "lblnucleus",
+          "spotmembrane": "lblmembrane",
+          "spotmito": "lblmito",
+          "spotribo": "lblribo"
+        }
+      },
+      "time_limit_seconds": 60,
+      "points_value": 1000
+    },
+    {
+      "type": "true_false",
+      "grading_type": "ACCURACY",
+      "prompt": "Mature human red blood cells have a nucleus.",
+      "config": {},
+      "answer_data": {
+        "answer_points": {
+          "true": 0,
+          "false": 1000
+        }
+      },
+      "time_limit_seconds": 15,
+      "points_value": 1000
+    },
+    {
+      "type": "multiple_choice",
+      "grading_type": "ACCURACY",
+      "prompt": "Which process do plants use to make glucose from light energy?",
+      "config": {
+        "options": [
+          "Respiration",
+          "Fermentation",
+          "Photosynthesis",
+          "Mitosis"
+        ]
+      },
+      "answer_data": {
+        "answer_points": [
+          0,
+          0,
+          1000,
+          0
+        ]
+      },
+      "time_limit_seconds": 20,
+      "points_value": 1000
+    },
+    {
+      "type": "multiple_choice",
+      "grading_type": "COMPLETENESS",
+      "prompt": "Which branch of biology interests you most?",
+      "config": {
+        "options": [
+          "Genetics",
+          "Ecology",
+          "Microbiology",
+          "Anatomy"
+        ]
+      },
+      "answer_data": {},
+      "time_limit_seconds": 20,
+      "points_value": 250
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "COMPLETENESS",
+      "prompt": "Take a guess: roughly how many trillion cells are in the human body?",
+      "config": {
+        "min": 0,
+        "max": 100,
+        "unit": "trillion"
+      },
+      "answer_data": {},
+      "time_limit_seconds": 25,
+      "points_value": 250
+    },
+    {
+      "type": "fill_in_the_blank",
+      "grading_type": "COMPLETENESS",
+      "prompt": "Name one organelle you remember from today's class.",
+      "config": {},
+      "answer_data": {},
+      "time_limit_seconds": 25,
+      "points_value": 250
+    },
+    {
+      "type": "multi_select",
+      "grading_type": "COMPLETENESS",
+      "prompt": "Which topics would you like more practice on? Select all that apply.",
+      "config": {
+        "options": [
+          "Organelles",
+          "DNA and chromosomes",
+          "Plant vs animal cells",
+          "Photosynthesis"
+        ]
+      },
+      "answer_data": {},
+      "time_limit_seconds": 30,
+      "points_value": 250
+    }
+  ]
+}

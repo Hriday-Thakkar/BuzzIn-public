@@ -1,0 +1,250 @@
+/*
+ * Buzzer colour tokens (T9): the one place a colour value is written down.
+ *
+ * Every colour is an "R G B" triple so Tailwind can add an alpha (`bg-surface/60`). The apps
+ * reach them through `tailwind-preset.ts` (class names such as `bg-surface`, `text-fg-muted`);
+ * components never use a raw palette class (`bg-slate-800`, `text-red-400`) or a hex value.
+ *
+ * Which theme applies:
+ *   1. <html data-theme="light|dark"> when set (the toggle, or the inline script in index.html
+ *      that reads the saved choice before first paint);
+ *   2. otherwise the OS preference (prefers-color-scheme), so a first visit follows the OS even
+ *      before any script runs;
+ *   3. dark is the fallback.
+ * The light values appear twice (the media query and [data-theme="light"]) and must stay equal;
+ * scripts/check_theme_contrast.mjs fails if they drift.
+ *
+ * Contrast: scripts/check_theme_contrast.mjs checks every text/background pairing below at
+ * WCAG 2.1 AA (4.5:1 for text, 3:1 for the non-text edges and focus ring) in both themes.
+ *
+ * Roles
+ *   canvas / surface / raised   page, card/panel, and a control or hover state on a card
+ *   line / line-strong          decorative divider, and the edge of an input or button
+ *   fg / fg-secondary / fg-muted  text, from strongest to quietest (muted still passes AA)
+ *   accent*                     the brand action (primary button, selected state, links)
+ *   danger* / success* / warning*  status, each with a solid fill, the text on it, a soft tint,
+ *                               the same colour as text on a normal surface, and a border
+ *   choice-1 .. choice-8        the colours of answer tiles; white text passes on all of them
+ *   focus                       the keyboard focus ring
+ *   paper                       always white, in both themes: a QR code's backing (it must stay
+ *                               light to scan), a toggle knob, the ring round a marker over a photo
+ */
+:root {
+  color-scheme: dark;
+
+  --c-canvas: 15 23 42;
+  --c-surface: 30 41 59;
+  --c-raised: 51 65 85;
+  --c-line: 51 65 85;
+  --c-line-strong: 100 116 139;
+
+  --c-fg: 241 245 249;
+  --c-fg-secondary: 203 213 225;
+  --c-fg-muted: 165 178 197;
+
+  --c-accent: 79 70 229;
+  --c-accent-hover: 67 56 202;
+  --c-on-accent: 255 255 255;
+  --c-accent-soft: 49 46 129;
+  --c-accent-text: 165 180 252;
+  --c-accent-border: 99 102 241;
+
+  --c-danger: 220 38 38;
+  --c-danger-hover: 185 28 28;
+  --c-on-danger: 255 255 255;
+  --c-danger-soft: 127 29 29;
+  --c-danger-text: 252 165 165;
+  --c-danger-border: 239 68 68;
+
+  --c-success: 34 197 94;
+  --c-on-success: 2 6 23;
+  --c-success-soft: 20 83 45;
+  --c-success-text: 74 222 128;
+  --c-success-border: 34 197 94;
+
+  --c-warning: 250 204 21;
+  --c-on-warning: 2 6 23;
+  --c-warning-soft: 113 63 18;
+  --c-warning-text: 251 191 36;
+  --c-warning-border: 245 158 11;
+
+  --c-choice-1: 185 28 28;
+  --c-choice-2: 29 78 216;
+  --c-choice-3: 180 83 9;
+  --c-choice-4: 21 128 61;
+  --c-choice-5: 126 34 206;
+  --c-choice-6: 194 65 12;
+  --c-choice-7: 190 24 93;
+  --c-choice-8: 15 118 110;
+
+  --c-focus: 165 180 252;
+  --c-overlay: 0 0 0;
+  --c-paper: 255 255 255;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+
+    --c-canvas: 248 250 252;
+    --c-surface: 255 255 255;
+    --c-raised: 226 232 240;
+    --c-line: 203 213 225;
+    --c-line-strong: 100 116 139;
+
+    --c-fg: 15 23 42;
+    --c-fg-secondary: 51 65 85;
+    --c-fg-muted: 71 85 105;
+
+    --c-accent: 79 70 229;
+    --c-accent-hover: 67 56 202;
+    --c-on-accent: 255 255 255;
+    --c-accent-soft: 224 231 255;
+    --c-accent-text: 67 56 202;
+    --c-accent-border: 79 70 229;
+
+    --c-danger: 220 38 38;
+    --c-danger-hover: 185 28 28;
+    --c-on-danger: 255 255 255;
+    --c-danger-soft: 254 226 226;
+    --c-danger-text: 185 28 28;
+    --c-danger-border: 220 38 38;
+
+    --c-success: 21 128 61;
+    --c-on-success: 255 255 255;
+    --c-success-soft: 220 252 231;
+    --c-success-text: 22 101 52;
+    --c-success-border: 22 163 74;
+
+    --c-warning: 245 158 11;
+    --c-on-warning: 15 23 42;
+    --c-warning-soft: 254 243 199;
+    --c-warning-text: 146 64 14;
+    --c-warning-border: 217 119 6;
+
+    --c-choice-1: 185 28 28;
+    --c-choice-2: 29 78 216;
+    --c-choice-3: 180 83 9;
+    --c-choice-4: 21 128 61;
+    --c-choice-5: 126 34 206;
+    --c-choice-6: 194 65 12;
+    --c-choice-7: 190 24 93;
+    --c-choice-8: 15 118 110;
+
+    --c-focus: 67 56 202;
+    --c-overlay: 15 23 42;
+    --c-paper: 255 255 255;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --c-canvas: 15 23 42;
+  --c-surface: 30 41 59;
+  --c-raised: 51 65 85;
+  --c-line: 51 65 85;
+  --c-line-strong: 100 116 139;
+
+  --c-fg: 241 245 249;
+  --c-fg-secondary: 203 213 225;
+  --c-fg-muted: 165 178 197;
+
+  --c-accent: 79 70 229;
+  --c-accent-hover: 67 56 202;
+  --c-on-accent: 255 255 255;
+  --c-accent-soft: 49 46 129;
+  --c-accent-text: 165 180 252;
+  --c-accent-border: 99 102 241;
+
+  --c-danger: 220 38 38;
+  --c-danger-hover: 185 28 28;
+  --c-on-danger: 255 255 255;
+  --c-danger-soft: 127 29 29;
+  --c-danger-text: 252 165 165;
+  --c-danger-border: 239 68 68;
+
+  --c-success: 34 197 94;
+  --c-on-success: 2 6 23;
+  --c-success-soft: 20 83 45;
+  --c-success-text: 74 222 128;
+  --c-success-border: 34 197 94;
+
+  --c-warning: 250 204 21;
+  --c-on-warning: 2 6 23;
+  --c-warning-soft: 113 63 18;
+  --c-warning-text: 251 191 36;
+  --c-warning-border: 245 158 11;
+
+  --c-choice-1: 185 28 28;
+  --c-choice-2: 29 78 216;
+  --c-choice-3: 180 83 9;
+  --c-choice-4: 21 128 61;
+  --c-choice-5: 126 34 206;
+  --c-choice-6: 194 65 12;
+  --c-choice-7: 190 24 93;
+  --c-choice-8: 15 118 110;
+
+  --c-focus: 165 180 252;
+  --c-overlay: 0 0 0;
+  --c-paper: 255 255 255;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --c-canvas: 248 250 252;
+  --c-surface: 255 255 255;
+  --c-raised: 226 232 240;
+  --c-line: 203 213 225;
+  --c-line-strong: 100 116 139;
+
+  --c-fg: 15 23 42;
+  --c-fg-secondary: 51 65 85;
+  --c-fg-muted: 71 85 105;
+
+  --c-accent: 79 70 229;
+  --c-accent-hover: 67 56 202;
+  --c-on-accent: 255 255 255;
+  --c-accent-soft: 224 231 255;
+  --c-accent-text: 67 56 202;
+  --c-accent-border: 79 70 229;
+
+  --c-danger: 220 38 38;
+  --c-danger-hover: 185 28 28;
+  --c-on-danger: 255 255 255;
+  --c-danger-soft: 254 226 226;
+  --c-danger-text: 185 28 28;
+  --c-danger-border: 220 38 38;
+
+  --c-success: 21 128 61;
+  --c-on-success: 255 255 255;
+  --c-success-soft: 220 252 231;
+  --c-success-text: 22 101 52;
+  --c-success-border: 22 163 74;
+
+  --c-warning: 245 158 11;
+  --c-on-warning: 15 23 42;
+  --c-warning-soft: 254 243 199;
+  --c-warning-text: 146 64 14;
+  --c-warning-border: 217 119 6;
+
+  --c-choice-1: 185 28 28;
+  --c-choice-2: 29 78 216;
+  --c-choice-3: 180 83 9;
+  --c-choice-4: 21 128 61;
+  --c-choice-5: 126 34 206;
+  --c-choice-6: 194 65 12;
+  --c-choice-7: 190 24 93;
+  --c-choice-8: 15 118 110;
+
+  --c-focus: 67 56 202;
+  --c-overlay: 15 23 42;
+  --c-paper: 255 255 255;
+}
+
+/* Every interactive element gets a visible keyboard focus state, whatever its own classes. */
+:focus-visible {
+  outline: 2px solid rgb(var(--c-focus));
+  outline-offset: 2px;
+}

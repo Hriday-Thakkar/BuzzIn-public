@@ -1,0 +1,206 @@
+{
+  "format": "buzzer/game",
+  "version": 1,
+  "game": {
+    "title": "Estimate-Off: Party Trivia Night",
+    "description": "A twelve-question party game where being close counts. Guess the number, and the nearer you are the more points you earn. Mixed in: quick picks, true or false, and a few just-for-fun questions that pay everyone.",
+    "max_players": 100
+  },
+  "questions": [
+    {
+      "type": "true_false",
+      "grading_type": "COMPLETENESS",
+      "prompt": "Pineapple belongs on pizza. (Be honest, no judgment!)",
+      "config": {},
+      "answer_data": {},
+      "time_limit_seconds": 15,
+      "points_value": 250
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "ACCURACY",
+      "prompt": "How many keys does a standard modern piano have?",
+      "config": {
+        "min": 0,
+        "max": 200,
+        "unit": "keys"
+      },
+      "answer_data": {
+        "target": 88,
+        "full_tolerance": 2,
+        "partial_tolerance": 15,
+        "partial_fraction": 0.5
+      },
+      "time_limit_seconds": 20,
+      "points_value": 1000
+    },
+    {
+      "type": "multiple_choice",
+      "grading_type": "ACCURACY",
+      "prompt": "Which planet is known as the Red Planet?",
+      "config": {
+        "options": [
+          "Venus",
+          "Mars",
+          "Jupiter",
+          "Mercury"
+        ]
+      },
+      "answer_data": {
+        "answer_points": [
+          0,
+          1000,
+          0,
+          0
+        ]
+      },
+      "time_limit_seconds": 20,
+      "points_value": 1000
+    },
+    {
+      "type": "true_false",
+      "grading_type": "ACCURACY",
+      "prompt": "Botanically speaking, a banana is a berry.",
+      "config": {},
+      "answer_data": {
+        "answer_points": {
+          "true": 1000,
+          "false": 0
+        }
+      },
+      "time_limit_seconds": 20,
+      "points_value": 1000
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "ACCURACY",
+      "prompt": "In what year was the first iPhone released?",
+      "config": {
+        "min": 2000,
+        "max": 2020
+      },
+      "answer_data": {
+        "target": 2007,
+        "full_tolerance": 0,
+        "partial_tolerance": 2,
+        "partial_fraction": 0.5
+      },
+      "time_limit_seconds": 20,
+      "points_value": 1000
+    },
+    {
+      "type": "fill_in_the_blank",
+      "grading_type": "ACCURACY",
+      "prompt": "What is the capital city of Australia?",
+      "config": {},
+      "answer_data": {
+        "acceptedAnswers": [
+          "Canberra"
+        ],
+        "answerPoints": [
+          1000
+        ],
+        "editDistance": 1
+      },
+      "time_limit_seconds": 25,
+      "points_value": 1000
+    },
+    {
+      "type": "multi_select",
+      "grading_type": "ACCURACY",
+      "prompt": "Which of these animals are mammals? Select all that apply.",
+      "config": {
+        "options": [
+          "Dolphin",
+          "Bat",
+          "Shark",
+          "Penguin"
+        ]
+      },
+      "answer_data": {
+        "answer_points": [
+          500,
+          500,
+          -500,
+          -500
+        ]
+      },
+      "time_limit_seconds": 30,
+      "points_value": 1000
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "ACCURACY",
+      "prompt": "How many bones are in the adult human body?",
+      "config": {
+        "min": 0,
+        "max": 400,
+        "unit": "bones"
+      },
+      "answer_data": {
+        "target": 206,
+        "full_tolerance": 5,
+        "partial_tolerance": 30,
+        "partial_fraction": 0.5
+      },
+      "time_limit_seconds": 25,
+      "points_value": 1000
+    },
+    {
+      "type": "multiple_choice",
+      "grading_type": "COMPLETENESS",
+      "prompt": "Pick your karaoke power move.",
+      "config": {
+        "options": [
+          "The big ballad",
+          "A rap verse",
+          "A group sing-along",
+          "I'm just here for the snacks"
+        ]
+      },
+      "answer_data": {},
+      "time_limit_seconds": 20,
+      "points_value": 250
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "ACCURACY",
+      "prompt": "How many countries are members of the United Nations?",
+      "config": {
+        "min": 0,
+        "max": 400,
+        "unit": "countries"
+      },
+      "answer_data": {
+        "target": 193,
+        "full_tolerance": 5,
+        "partial_tolerance": 25,
+        "partial_fraction": 0.5
+      },
+      "time_limit_seconds": 25,
+      "points_value": 1000
+    },
+    {
+      "type": "fill_in_the_blank",
+      "grading_type": "COMPLETENESS",
+      "prompt": "Name your favorite snack.",
+      "config": {},
+      "answer_data": {},
+      "time_limit_seconds": 30,
+      "points_value": 250
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "COMPLETENESS",
+      "prompt": "How many hours of sleep did you get last night?",
+      "config": {
+        "min": 0,
+        "max": 14,
+        "unit": "hours"
+      },
+      "answer_data": {},
+      "time_limit_seconds": 15,
+      "points_value": 250
+    }
+  ]
+}

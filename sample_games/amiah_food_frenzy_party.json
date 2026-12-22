@@ -1,0 +1,275 @@
+{
+  "format": "buzzer/game",
+  "version": 2,
+  "game": {
+    "title": "Food Frenzy",
+    "description": "A twelve-question party quiz about food: surprising facts, famous firsts, spotting pizza toppings and a few just-for-fun opinion questions that everyone scores on.",
+    "max_players": 100
+  },
+  "images": {
+    "img1": {
+      "filename": "pizza.png",
+      "content_type": "image/png",
+      "width": 900,
+      "height": 560,
+      "data_base64": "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"
+    }
+  },
+  "questions": [
+    {
+      "type": "true_false",
+      "grading_type": "ACCURACY",
+      "prompt": "Botanically speaking, a tomato is a fruit.",
+      "config": {},
+      "answer_data": {
+        "answer_points": {
+          "true": 1000,
+          "false": 0
+        }
+      },
+      "time_limit_seconds": 15,
+      "points_value": 1000
+    },
+    {
+      "type": "multiple_choice",
+      "grading_type": "ACCURACY",
+      "prompt": "Which nut is the main ingredient of marzipan?",
+      "config": {
+        "options": [
+          "Walnut",
+          "Almond",
+          "Cashew",
+          "Pistachio"
+        ]
+      },
+      "answer_data": {
+        "answer_points": [
+          0,
+          1000,
+          0,
+          0
+        ]
+      },
+      "time_limit_seconds": 20,
+      "points_value": 1000
+    },
+    {
+      "type": "fill_in_the_blank",
+      "grading_type": "ACCURACY",
+      "prompt": "Which bright yellow spice gives many curries their colour?",
+      "config": {},
+      "answer_data": {
+        "acceptedAnswers": [
+          "turmeric"
+        ],
+        "answerPoints": [
+          1000
+        ],
+        "editDistance": 2
+      },
+      "time_limit_seconds": 25,
+      "points_value": 1000
+    },
+    {
+      "type": "multi_select",
+      "grading_type": "ACCURACY",
+      "prompt": "Which of these are pasta shapes? Select all that apply.",
+      "config": {
+        "options": [
+          "Penne",
+          "Farfalle",
+          "Risotto",
+          "Paella"
+        ]
+      },
+      "answer_data": {
+        "answer_points": [
+          500,
+          500,
+          -500,
+          -500
+        ]
+      },
+      "time_limit_seconds": 30,
+      "points_value": 1000
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "ACCURACY",
+      "prompt": "In what year was the first Michelin Guide published?",
+      "config": {
+        "min": 1850,
+        "max": 2000
+      },
+      "answer_data": {
+        "target": 1900,
+        "full_tolerance": 0,
+        "partial_tolerance": 5,
+        "partial_fraction": 0.5
+      },
+      "time_limit_seconds": 25,
+      "points_value": 1000
+    },
+    {
+      "type": "image_labeling",
+      "grading_type": "ACCURACY",
+      "prompt": "Label the toppings on this pizza.",
+      "config": {
+        "canvas_image_id": "img1",
+        "canvas_image_alt": "A round pizza seen from above: golden crust, red sauce and yellow cheese. Toppings include several round red pepperoni slices, two grey mushroom slices with stems, two black olive rings and one green basil leaf near the lower right.",
+        "spots": [
+          {
+            "id": "spotpepper",
+            "x": 0.4,
+            "y": 0.304
+          },
+          {
+            "id": "spotmush",
+            "x": 0.622,
+            "y": 0.312
+          },
+          {
+            "id": "spotolive",
+            "x": 0.422,
+            "y": 0.679
+          },
+          {
+            "id": "spotbasil",
+            "x": 0.631,
+            "y": 0.664
+          }
+        ],
+        "labels": [
+          {
+            "id": "lblpepper",
+            "text": "Pepperoni"
+          },
+          {
+            "id": "lblmush",
+            "text": "Mushroom"
+          },
+          {
+            "id": "lblolive",
+            "text": "Black olive"
+          },
+          {
+            "id": "lblbasil",
+            "text": "Basil"
+          },
+          {
+            "id": "lblpine",
+            "text": "Pineapple"
+          },
+          {
+            "id": "lblanchovy",
+            "text": "Anchovy"
+          }
+        ]
+      },
+      "answer_data": {
+        "correct": {
+          "spotpepper": "lblpepper",
+          "spotmush": "lblmush",
+          "spotolive": "lblolive",
+          "spotbasil": "lblbasil"
+        }
+      },
+      "time_limit_seconds": 60,
+      "points_value": 1000
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "ACCURACY",
+      "prompt": "In what year did the McDonald brothers open their first restaurant?",
+      "config": {
+        "min": 1900,
+        "max": 2000
+      },
+      "answer_data": {
+        "target": 1940,
+        "full_tolerance": 0,
+        "partial_tolerance": 5,
+        "partial_fraction": 0.5
+      },
+      "time_limit_seconds": 25,
+      "points_value": 1000
+    },
+    {
+      "type": "multiple_choice",
+      "grading_type": "ACCURACY",
+      "prompt": "The croissant's ancestor, the kipferl, comes from which country?",
+      "config": {
+        "options": [
+          "France",
+          "Austria",
+          "Italy",
+          "Belgium"
+        ]
+      },
+      "answer_data": {
+        "answer_points": [
+          0,
+          1000,
+          0,
+          0
+        ]
+      },
+      "time_limit_seconds": 20,
+      "points_value": 1000
+    },
+    {
+      "type": "true_false",
+      "grading_type": "COMPLETENESS",
+      "prompt": "Pineapple belongs on pizza.",
+      "config": {},
+      "answer_data": {},
+      "time_limit_seconds": 15,
+      "points_value": 250
+    },
+    {
+      "type": "multiple_choice",
+      "grading_type": "COMPLETENESS",
+      "prompt": "Pick your ultimate comfort food.",
+      "config": {
+        "options": [
+          "Pizza",
+          "Mac and cheese",
+          "Ramen",
+          "Tacos"
+        ]
+      },
+      "answer_data": {},
+      "time_limit_seconds": 20,
+      "points_value": 250
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "COMPLETENESS",
+      "prompt": "How many cups of coffee or tea did you drink this week?",
+      "config": {
+        "min": 0,
+        "max": 50,
+        "unit": "cups"
+      },
+      "answer_data": {},
+      "time_limit_seconds": 25,
+      "points_value": 250
+    },
+    {
+      "type": "multi_select",
+      "grading_type": "COMPLETENESS",
+      "prompt": "Which of these cuisines have you tried? Select all that apply.",
+      "config": {
+        "options": [
+          "Thai",
+          "Ethiopian",
+          "Mexican",
+          "Korean"
+        ]
+      },
+      "answer_data": {},
+      "time_limit_seconds": 30,
+      "points_value": 250
+    }
+  ]
+}

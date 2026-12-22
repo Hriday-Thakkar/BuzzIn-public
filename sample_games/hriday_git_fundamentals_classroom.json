@@ -1,0 +1,265 @@
+{
+  "format": "buzzer/game",
+  "version": 2,
+  "game": {
+    "title": "Git and Version Control Fundamentals",
+    "description": "A twelve-question classroom check on Git basics: cloning, the staging area, commit hygiene and where your changes live. Accuracy questions are scored; the participation questions earn a flat bonus and help the instructor see where the class is.",
+    "max_players": 100
+  },
+  "questions": [
+    {
+      "type": "true_false",
+      "grading_type": "COMPLETENESS",
+      "prompt": "I have used Git on a project before today.",
+      "config": {},
+      "answer_data": {},
+      "time_limit_seconds": 15,
+      "points_value": 250
+    },
+    {
+      "type": "multiple_choice",
+      "grading_type": "ACCURACY",
+      "prompt": "Which command creates a local copy of an existing remote repository?",
+      "config": {
+        "options": [
+          "git init",
+          "git clone",
+          "git fetch",
+          "git remote add"
+        ]
+      },
+      "answer_data": {
+        "answer_points": [
+          0,
+          1000,
+          0,
+          0
+        ]
+      },
+      "time_limit_seconds": 25,
+      "points_value": 1000
+    },
+    {
+      "type": "fill_in_the_blank",
+      "grading_type": "ACCURACY",
+      "prompt": "Which Git command lists changed, staged and untracked files? Type the full command.",
+      "config": {},
+      "answer_data": {
+        "acceptedAnswers": [
+          "git status",
+          "status"
+        ],
+        "answerPoints": [
+          1000,
+          1000
+        ],
+        "editDistance": 1
+      },
+      "time_limit_seconds": 25,
+      "points_value": 1000
+    },
+    {
+      "type": "true_false",
+      "grading_type": "ACCURACY",
+      "prompt": "A Git commit records a snapshot of the staged files, not only the lines that changed.",
+      "config": {},
+      "answer_data": {
+        "answer_points": {
+          "true": 1000,
+          "false": 0
+        }
+      },
+      "time_limit_seconds": 20,
+      "points_value": 1000
+    },
+    {
+      "type": "multi_select",
+      "grading_type": "ACCURACY",
+      "prompt": "Which of these are good commit practices? Select all that apply.",
+      "config": {
+        "options": [
+          "Make each commit one logical change",
+          "Write a short, descriptive message in the imperative mood",
+          "Bundle unrelated fixes into one large commit to keep the history short",
+          "Commit large generated files and credentials for convenience"
+        ]
+      },
+      "answer_data": {
+        "answer_points": [
+          500,
+          500,
+          -500,
+          -500
+        ]
+      },
+      "time_limit_seconds": 30,
+      "points_value": 1000
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "ACCURACY",
+      "prompt": "By convention, about how many characters should a commit message's subject line have at most?",
+      "config": {
+        "min": 0,
+        "max": 100,
+        "unit": "characters"
+      },
+      "answer_data": {
+        "target": 50,
+        "full_tolerance": 5,
+        "partial_tolerance": 20,
+        "partial_fraction": 0.5
+      },
+      "time_limit_seconds": 25,
+      "points_value": 1000
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "ACCURACY",
+      "prompt": "How many hexadecimal characters long is a full SHA-1 commit hash?",
+      "config": {
+        "min": 0,
+        "max": 100,
+        "unit": "characters"
+      },
+      "answer_data": {
+        "target": 40,
+        "full_tolerance": 0,
+        "partial_tolerance": 8,
+        "partial_fraction": 0.5
+      },
+      "time_limit_seconds": 25,
+      "points_value": 1000
+    },
+    {
+      "type": "image_labeling",
+      "grading_type": "ACCURACY",
+      "prompt": "Label the four places your changes pass through, from your editor to your teammates.",
+      "config": {
+        "canvas_image_id": "img1",
+        "canvas_image_alt": "Four boxes joined left to right by arrows: a folder, a tray holding a stack of pages, a database cylinder and a cloud.",
+        "spots": [
+          {
+            "id": "spotwdir",
+            "x": 0.14,
+            "y": 0.22
+          },
+          {
+            "id": "spotstage",
+            "x": 0.38,
+            "y": 0.22
+          },
+          {
+            "id": "spotlocal",
+            "x": 0.62,
+            "y": 0.22
+          },
+          {
+            "id": "spotremote",
+            "x": 0.86,
+            "y": 0.22
+          }
+        ],
+        "labels": [
+          {
+            "id": "lblwdir",
+            "text": "Working directory"
+          },
+          {
+            "id": "lblstage",
+            "text": "Staging area"
+          },
+          {
+            "id": "lbllocal",
+            "text": "Local repository"
+          },
+          {
+            "id": "lblremote",
+            "text": "Remote repository"
+          },
+          {
+            "id": "lblstash",
+            "text": "Stash"
+          },
+          {
+            "id": "lbltag",
+            "text": "Release tag"
+          }
+        ]
+      },
+      "answer_data": {
+        "correct": {
+          "spotwdir": "lblwdir",
+          "spotstage": "lblstage",
+          "spotlocal": "lbllocal",
+          "spotremote": "lblremote"
+        }
+      },
+      "time_limit_seconds": 60,
+      "points_value": 1000
+    },
+    {
+      "type": "multiple_choice",
+      "grading_type": "COMPLETENESS",
+      "prompt": "How confident are you resolving a merge conflict?",
+      "config": {
+        "options": [
+          "Not yet",
+          "Somewhat",
+          "Confident",
+          "I could teach it"
+        ]
+      },
+      "answer_data": {},
+      "time_limit_seconds": 20,
+      "points_value": 250
+    },
+    {
+      "type": "multi_select",
+      "grading_type": "COMPLETENESS",
+      "prompt": "Which Git hosting services have you used? Select all that apply.",
+      "config": {
+        "options": [
+          "GitHub",
+          "GitLab",
+          "Bitbucket",
+          "None yet"
+        ]
+      },
+      "answer_data": {},
+      "time_limit_seconds": 25,
+      "points_value": 250
+    },
+    {
+      "type": "numeric_estimate",
+      "grading_type": "COMPLETENESS",
+      "prompt": "Roughly how many commits did you make in the last month?",
+      "config": {
+        "min": 0,
+        "max": 500,
+        "unit": "commits"
+      },
+      "answer_data": {},
+      "time_limit_seconds": 20,
+      "points_value": 250
+    },
+    {
+      "type": "fill_in_the_blank",
+      "grading_type": "COMPLETENESS",
+      "prompt": "In a few words: what is one Git habit you want to build this semester?",
+      "config": {},
+      "answer_data": {},
+      "time_limit_seconds": 30,
+      "points_value": 250
+    }
+  ],
+  "images": {
+    "img1": {
+      "filename": "git-four-places.png",
+      "content_type": "image/png",
+      "width": 1000,
+      "height": 420,
+      "data_base64": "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"
+    }
+  }
+}
